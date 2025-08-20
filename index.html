@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GNCIPL Certificate Generator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎓 GNCIPL Certificate Generator</h1>
+    <p class="tagline">Auto-generate course certificates (Single or Bulk CSV)</p>
+
+    <section class="card">
+      <h2>Single Certificate</h2>
+      <form id="singleForm">
+        <div class="grid">
+          <label>Recipient Name
+            <input name="name" value="Sravan Gupta" required />
+          </label>
+          <label>Course Title
+            <input name="course" placeholder="e.g., MERN Stack Bootcamp" required />
+          </label>
+          <label>Issue Date
+            <input name="date" type="date" />
+          </label>
+          <label>Certificate ID
+            <input name="certId" placeholder="optional" />
+          </label>
+        </div>
+        <button type="submit">Generate PDF</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Bulk Certificates (CSV)</h2>
+      <p>Upload CSV with headers: <code>name,course,date,certId</code></p>
+      <form id="bulkForm">
+        <input type="file" name="file" accept=".csv" required />
+        <button type="submit">Generate ZIP</button>
+      </form>
+      <details>
+        <summary>Sample CSV</summary>
+<pre>name,course,date,certId
+Sravan Gupta,MERN Stack Bootcamp,2025-08-20,GNC-001
+Anita Sharma,Data Structures,2025-08-20,GNC-002
+</pre>
+      </details>
+    </section>
+
+    <footer>© GNCIPL — Global Next Consulting India Pvt. Ltd.</footer>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
